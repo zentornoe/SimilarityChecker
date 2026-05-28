@@ -12,22 +12,22 @@ private:
 		return (str1.length() >= str2.length() * 2) || (str1.length() * 2 <= str2.length());
 	}
 
+	double getPartialPoint(const string& str1, const string& str2) {
+		int gap = 0;
+		if (str1.length() > str2.length()) {
+			gap = (str1.length() - str2.length());
+			return (1.0 - static_cast<double>(gap) / static_cast<double>(str2.length())) * MAX_LENGTH_SCORE;
+		}
+		gap = str2.length() - str1.length();
+		return (1.0 - static_cast<double>(gap) / static_cast<double>(str1.length())) * MAX_LENGTH_SCORE;
+	}
+
 public:
-	int getLengthSimilarity(string str1, string str2) {
+	double getLengthSimilarity(string str1, string str2) {
 		if (str1 == str2) return 60;
 		if (isMinLengthScore(str1, str2)) return 0;
 
-		int gap = 0;
-		int result = 0;
-		if (str1.length() > str2.length()) {
-			gap = str1.length() - str2.length();
-			result = (1 - static_cast<double>(gap) / static_cast<double>(str2.length())) * MAX_LENGTH_SCORE;
-		}
-		else {
-			gap = str2.length() - str1.length();
-			result = (1 - static_cast<double>(gap) / static_cast<double>(str1.length())) * MAX_LENGTH_SCORE;
-		}
-		return result;
+		return getPartialPoint(str1, str2);
 	}
 
 };
