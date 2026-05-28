@@ -1,5 +1,5 @@
 #include <string>
-#include <iostream>
+#include <algorithm>
 using std::string;
 
 class SimilarityChecker {
@@ -13,13 +13,8 @@ private:
 	}
 
 	double getPartialPoint(const string& str1, const string& str2) {
-		int gap = 0;
-		if (str1.length() > str2.length()) {
-			gap = (str1.length() - str2.length());
-			return (1.0 - static_cast<double>(gap) / static_cast<double>(str2.length())) * MAX_LENGTH_SCORE;
-		}
-		gap = str2.length() - str1.length();
-		return (1.0 - static_cast<double>(gap) / static_cast<double>(str1.length())) * MAX_LENGTH_SCORE;
+		int gap = std::max(str1.length(), str2.length()) - std::min(str1.length(), str2.length());
+		return std::max(0.0, (1.0 - static_cast<double>(gap) / static_cast<double>(std::min(str1.length(), str2.length()))) * MAX_LENGTH_SCORE);
 	}
 
 public:
