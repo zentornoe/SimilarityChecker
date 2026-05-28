@@ -1,4 +1,5 @@
 #include <string>
+#include <iostream>
 using std::string;
 
 class SimilarityChecker {
@@ -15,9 +16,17 @@ public:
 	int getLengthSimilarity(string str1, string str2) {
 		if (str1 == str2) return 60;
 		if (isMinLengthScore(str1, str2)) return 0;
+
 		int gap = 0;
-		if (str1.length() > str2.length()) gap = str1.length() - str2.length();
-		int result = (1 - static_cast<double>(gap) / static_cast<double>(str2.length()))* MAX_LENGTH_SCORE;
+		int result = 0;
+		if (str1.length() > str2.length()) {
+			gap = str1.length() - str2.length();
+			result = (1 - static_cast<double>(gap) / static_cast<double>(str2.length())) * MAX_LENGTH_SCORE;
+		}
+		else {
+			gap = str2.length() - str1.length();
+			result = (1 - static_cast<double>(gap) / static_cast<double>(str1.length())) * MAX_LENGTH_SCORE;
+		}
 		return result;
 	}
 

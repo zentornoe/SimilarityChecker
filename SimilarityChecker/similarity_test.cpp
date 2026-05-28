@@ -33,3 +33,9 @@ TEST_F(lengthFixture, LengthPartialScore) {
 	setString("ABCDE", "ABC");
 	getExpectScore(20);
 }
+
+
+TEST_F(lengthFixture, LengthPartialScore2) {
+	setString("ABC", "ABCDE");
+	getExpectScore(20);
+}
