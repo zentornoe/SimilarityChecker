@@ -1,18 +1,25 @@
 #include "similarity.cpp"
 #include "gmock/gmock.h"
 
-TEST(SimilarityCheck, LengthMatch) {
+class lengthFixture : public testing::Test {
+public:
 	SimilarityChecker checker;
-	string str1 = "ABCDE";
-	string str2 = "ABCDE";
-	int expect = 60;
-	EXPECT_EQ(expect, checker.getLengthSimilarity(str1, str2));
+	string string1, string2;
+	void setString(string str1, string str2) {
+		string1 = str1;
+		string2 = str2;
+	}
+	void getExpectScore(int expect_score) {
+		EXPECT_EQ(expect_score, checker.getLengthSimilarity(string1, string2));
+	}
+};
+
+TEST_F(lengthFixture, LengthMatch) {
+	setString("ABCDE", "ABCDE");
+	getExpectScore(60);
 }
 
-TEST(SimilarityCheck, LengthMinScore) {
-	SimilarityChecker checker;
-	string str1 = "ABCDE";
-	string str2 = "ABCDEABCDE";
-	int expect = 0;
-	EXPECT_EQ(expect, checker.getLengthSimilarity(str1, str2));
+TEST_F(lengthFixture, LengthMinScore) {
+	setString("ABCDE", "ABCDEABCDE");
+	getExpectScore(0);
 }
