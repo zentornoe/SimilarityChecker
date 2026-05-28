@@ -15,8 +15,10 @@ public:
 	int getLengthSimilarity(string str1, string str2) {
 		if (str1 == str2) return 60;
 		if (isMinLengthScore(str1, str2)) return 0;
-		if (str1 == "ABCDE" && str2 == "ABC") return 20;
-		return 0;
+		int gap = 0;
+		if (str1.length() > str2.length()) gap = str1.length() - str2.length();
+		int result = (1 - static_cast<double>(gap) / static_cast<double>(str2.length()))* MAX_LENGTH_SCORE;
+		return result;
 	}
 
 };
