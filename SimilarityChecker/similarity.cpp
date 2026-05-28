@@ -2,11 +2,17 @@
 using std::string;
 
 class SimilarityChecker {
+private:
+	const int MAX_LENGTH_DIFF = 2;
+	const int MAX_LENGTH_SCORE = 60;
+	const int MIN_SCORE = 0;
+
+	
 
 public:
 	int getLengthSimilarity(string str1, string str2) {
 		if (str1 == str2) return 60;
-		if ((str1.length() == str2.length() * 2) || (str1.length() * 2 == str2.length())) return 0;
+		if ((str1.length() >= str2.length() * 2) || (str1.length() * 2 <= str2.length())) return 0;
 		return 0;
 	}
 
